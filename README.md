@@ -2,11 +2,11 @@
 
 `AttachmentStorage` plugin for [Gerrit image attachments](https://issues.gerritcodereview.com/issues/590940687). Gerrit checks change visibility, validates uploads, and serves images; this plugin stores the bytes in a configured private directory under `<directory>/<project>/<change-number>/<git-blob-sha1>`. Writes use a temporary file followed by an atomic rename, so readers do not see partial images.
 
-Gerrit enforces the 20-image-per-change quota in a shared Git ref and deletes unreferenced uploads after 30 days. Use a Gerrit WAR containing the revised [`AttachmentStorage` API in CL 660383 PS3](https://gerrit-review.googlesource.com/c/gerrit/+/660383/3).
+Gerrit enforces the 20-image-per-change quota in a shared Git ref and deletes unreferenced uploads after 30 days. Use a Gerrit WAR containing the [`AttachmentStorage` API in CL 660383 PS4](https://gerrit-review.googlesource.com/c/gerrit/+/660383/4).
 
 ## Build and install
 
-Requires Java 21+, Maven, and a built Gerrit checkout at CL 660383 PS3 or newer. The build script extracts the Gerrit API JARs from that checkout's WAR into ignored `.build-libs/`.
+Requires Java 21+, Maven, and a built Gerrit checkout at CL 660383 PS4 or newer. The build script extracts the Gerrit API JARs from that checkout's WAR into ignored `.build-libs/`.
 
 ```sh
 ./build.sh /path/to/gerrit-checkout

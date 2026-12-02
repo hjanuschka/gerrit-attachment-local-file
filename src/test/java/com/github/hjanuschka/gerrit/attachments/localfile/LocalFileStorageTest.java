@@ -30,8 +30,8 @@ public class LocalFileStorageTest {
     String id = "a".repeat(40);
     byte[] image = {1, 2, 3};
 
-    storage.write(project, change, id, image);
-    storage.write(project, change, id, image);
+    storage.write(project, change, id, image, "image/png");
+    storage.write(project, change, id, image, "image/png");
     assertArrayEquals(image, storage.read(project, change, id, image.length));
     assertThrows(ResourceNotFoundException.class, () -> storage.read(project, change, id, 2));
     assertTrue(Files.exists(directory.resolve("team/reviews/123/" + id)));
@@ -48,7 +48,7 @@ public class LocalFileStorageTest {
     String id = "b".repeat(40);
     var change = Change.id(123);
     var project = Project.nameKey("team/reviews");
-    storage.write(project, change, id, new byte[] {1});
+    storage.write(project, change, id, new byte[] {1}, "image/png");
     assertThrows(
         ResourceNotFoundException.class,
         () -> storage.read(Project.nameKey("another-project"), change, id, 3));
@@ -70,10 +70,13 @@ public class LocalFileStorageTest {
     assertThrows(IllegalArgumentException.class, () -> new LocalFileStorage(Path.of("relative")));
     assertThrows(
         IOException.class,
-        () -> storage.write(Project.nameKey("../outside"), change, id, new byte[] {1}));
+        () ->
+            storage.write(Project.nameKey("../outside"), change, id, new byte[] {1}, "image/png"));
     assertThrows(
         IOException.class,
-        () -> storage.write(Project.nameKey("team"), change, "../escape", new byte[] {1}));
+        () ->
+            storage.write(
+                Project.nameKey("team"), change, "../escape", new byte[] {1}, "image/png"));
 
     Path folder = directory.resolve("team/123");
     Files.createDirectories(folder);
@@ -86,7 +89,9 @@ public class LocalFileStorageTest {
     Files.createSymbolicLink(directory.resolve("linked-project"), outside);
     assertThrows(
         IOException.class,
-        () -> storage.write(Project.nameKey("linked-project"), change, id, new byte[] {1}));
+        () ->
+            storage.write(
+                Project.nameKey("linked-project"), change, id, new byte[] {1}, "image/png"));
     assertThrows(
         IOException.class, () -> storage.read(Project.nameKey("linked-project"), change, id, 3));
     assertThrows(

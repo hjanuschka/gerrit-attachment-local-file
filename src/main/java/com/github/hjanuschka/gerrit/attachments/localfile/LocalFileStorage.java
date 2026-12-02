@@ -72,7 +72,8 @@ public class LocalFileStorage implements AttachmentStorage {
   }
 
   @Override
-  public void write(Project.NameKey project, Change.Id changeId, String id, byte[] bytes)
+  public void write(
+      Project.NameKey project, Change.Id changeId, String id, byte[] bytes, String contentType)
       throws IOException {
     Path target = file(project, changeId, id);
     checkDirectories(target.getParent());
