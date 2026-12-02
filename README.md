@@ -1,12 +1,12 @@
 # Local-file attachment storage for Gerrit
 
-`AttachmentStorage` plugin for [Gerrit change attachments](https://issues.gerritcodereview.com/issues/590940687). Gerrit checks change visibility and validates uploads; this plugin stores bytes in a configured private directory under `<directory>/<project>/<change-number>/<git-blob-sha1>`. The backend accepts non-image files as well, but Gerrit's current upload REST API accepts only images. Writes use a temporary file followed by an atomic rename, so readers do not see partial files.
+`AttachmentStorage` plugin for [Gerrit change attachments](https://issues.gerritcodereview.com/issues/590940687). Gerrit checks change visibility and validates uploads; this plugin stores bytes in a configured private directory under `<directory>/<project>/<change-number>/<git-blob-sha1>`. The backend accepts non-image files as well. Gerrit accepts only images by default, but sites can allow additional types with `attachments.allowedType`; non-images are downloaded as attachments from Gerrit. Writes use a temporary file followed by an atomic rename, so readers do not see partial files.
 
-Gerrit enforces the 20-attachment-per-change quota in a shared Git ref and deletes unreferenced uploads after 30 days. Use a Gerrit WAR containing the [`AttachmentStorage` API in CL 660383 PS7](https://gerrit-review.googlesource.com/c/gerrit/+/660383/7).
+Gerrit enforces the 20-attachment-per-change quota in a shared Git ref and deletes unreferenced uploads after 30 days. Use a Gerrit WAR containing the [`AttachmentStorage` API in CL 660383 PS8](https://gerrit-review.googlesource.com/c/gerrit/+/660383/8).
 
 ## Build and install
 
-Requires Java 21+, Maven, and a built Gerrit checkout at CL 660383 PS7 or newer. The build script extracts the Gerrit API JARs from that checkout's WAR into ignored `.build-libs/`.
+Requires Java 21+, Maven, and a built Gerrit checkout at CL 660383 PS8 or newer. The build script extracts the Gerrit API JARs from that checkout's WAR into ignored `.build-libs/`.
 
 ```sh
 ./build.sh /path/to/gerrit-checkout
