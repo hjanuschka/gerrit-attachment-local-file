@@ -3,6 +3,7 @@
 
 package com.github.hjanuschka.gerrit.attachments.localfile;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
@@ -28,12 +29,13 @@ public class LocalFileStorageTest {
     var project = Project.nameKey("team/reviews");
     var change = Change.id(123);
     String id = "a".repeat(40);
-    byte[] image = {1, 2, 3};
+    byte[] data = "%PDF-1.7\n".getBytes(UTF_8);
 
-    storage.write(project, change, id, image, "image/png");
-    storage.write(project, change, id, image, "image/png");
-    assertArrayEquals(image, storage.read(project, change, id, image.length));
-    assertThrows(ResourceNotFoundException.class, () -> storage.read(project, change, id, 2));
+    storage.write(project, change, id, data, "application/pdf");
+    storage.write(project, change, id, data, "application/pdf");
+    assertArrayEquals(data, storage.read(project, change, id, data.length));
+    assertThrows(
+        ResourceNotFoundException.class, () -> storage.read(project, change, id, data.length - 1));
     assertTrue(Files.exists(directory.resolve("team/reviews/123/" + id)));
 
     storage.delete(project, change, id);
